@@ -1,0 +1,29 @@
+name: VoltTrail Android
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**','tests/**','.github/workflows/android.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: node tests/estimate.js && node --check android/app/src/main/assets/app.js
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - run: ./android/gradlew -p android :app:assembleDebug --no-daemon
+      - run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk VoltTrail-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify VoltTrail-debug.apk
+          sha256sum VoltTrail-debug.apk > VoltTrail-debug.apk.sha256
+      - uses: actions/upload-artifact@v6
+        with:
+          name: VoltTrail-Android
+          path: VoltTrail-debug.apk*
