@@ -53,16 +53,19 @@ button[aria-pressed=true]{background:#116958;color:white}
 @media(prefers-color-scheme:dark){:root[data-theme=system]{color-scheme:dark}}
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-theme=dark] {background:#0c1719;color:#ebfbf4;--soft:#acc6c0}
-:root[data-theme=dark] article,:root[data-theme=dark] dialog,:root[data-theme=dark] header button{background:#17282b;border-color:#2a4141}
-:root[data-theme=dark] button,:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] .modes div,:root[data-theme=dark] .track{background:#263e40}
+:root[data-theme=dark] article:not(.hero),:root[data-theme=dark] dialog,:root[data-theme=dark] header button{background:#17282b;border-color:#2a4141}
+:root[data-theme=dark] :where(button),:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] .modes div,:root[data-theme=dark] .track{background:#263e40}
 :root[data-theme=dark] .list{border-color:#294442}
 :root[data-theme=dark] .primary,:root[data-theme=dark] button[aria-pressed=true]{background:#bcf975;color:#123930}
 :root[data-theme=dark] .list button{color:#ffb9a9;background:#4a312e}
 @media(prefers-color-scheme:dark){
 :root[data-theme=system] {background:#0c1719;color:#ebfbf4;--soft:#acc6c0}
-:root[data-theme=system] article,:root[data-theme=system] dialog,:root[data-theme=system] header button{background:#17282b;border-color:#2a4141}
-:root[data-theme=system] button,:root[data-theme=system] input,:root[data-theme=system] select,:root[data-theme=system] .modes div,:root[data-theme=system] .track{background:#263e40}
+:root[data-theme=system] article:not(.hero),:root[data-theme=system] dialog,:root[data-theme=system] header button{background:#17282b;border-color:#2a4141}
+:root[data-theme=system] :where(button),:root[data-theme=system] input,:root[data-theme=system] select,:root[data-theme=system] .modes div,:root[data-theme=system] .track{background:#263e40}
 :root[data-theme=system] .list{border-color:#294442}
 :root[data-theme=system] .primary,:root[data-theme=system] button[aria-pressed=true]{background:#bcf975;color:#123930}
 :root[data-theme=system] .list button{color:#ffb9a9;background:#4a312e}
 }
+:root[data-theme] .hero button{background:#c1fe69;color:#103936}
+:root[data-theme] nav button:not(.active){background:transparent}
+:root[data-theme] input::placeholder{color:var(--soft)}
