@@ -4,7 +4,7 @@
 
 Can you ride 27 km to work and get home with 15% battery in reserve? How long would a top-up take? VoltTrail answers both questions from the battery percentage on your scooter and a few settings you can adjust.
 
-[Download Android test build](https://github.com/0xSHSH/volttrail/actions/runs/50797291051/artifacts/17435588406) · [All builds](https://github.com/0xSHSH/volttrail/actions/workflows/android.yml) · [Source ZIP](https://github.com/0xSHSH/volttrail/archive/refs/heads/main.zip)
+[Download VoltTrail 1.1.0 test build](https://github.com/0xSHSH/volttrail/actions/runs/50802725483/artifacts/17438916603) · [All builds](https://github.com/0xSHSH/volttrail/actions/workflows/android.yml) · [Source ZIP](https://github.com/0xSHSH/volttrail/archive/refs/heads/main.zip)
 
 > **Manual readings only.** The first screen shows sample data. Tap **Update level** to enter your own reading. VoltTrail cannot read your vehicle remotely or stop its charger.
 
@@ -16,7 +16,31 @@ Can you ride 27 km to work and get home with 15% battery in reserve? How long wo
 | :---: | :---: | :---: | :---: |
 | [![54 km trip with 13 km above reserve](docs/dashboard.png)](docs/dashboard.png) | [![Charge from 76 to 90 percent in an estimated 45 minutes](docs/charge.png)](docs/charge.png) | [![Two logged rides totalling 23 km](docs/rides.png)](docs/rides.png) | [![Range, battery and tariff settings](docs/scooter.png)](docs/scooter.png) |
 
-Select a screen to see it at full size. These captures show the bundled interface in Chromium at 390 × 844 with sample readings and rides.
+<details>
+<summary>View dark mode and battery gains</summary>
+
+| Riding modes | Charge timer and battery gains |
+| --- | --- |
+| [![Dark dashboard with mode estimates](docs/dark.png)](docs/dark.png) | [![Estimated charge time and manual battery gains](docs/gains.png)](docs/gains.png) |
+
+</details>
+
+Select a screen to view it at full size. The screenshots show the bundled interface in Chromium with sample readings and rides.
+
+## New in 1.1.0
+
+- **Riding modes** · Select **Set ranges** to enter your full-charge distances for Eco, Ride and Sport. For example, 120, 100 and 80 km at full charge become 91, 76 and 60 km at 76%. These figures are independent of the main ride budget.
+- **Battery trend** · Save two or more readings in a day to see a bar chart. Each bar represents a saved reading. Spacing follows entry order, not elapsed time. The change is in percentage points.
+- **Battery gains** · Consecutive increases in manual readings appear together in Charge. A gain may span several charging stops if you skip readings.
+- **Weekly insights** · Rides shows distance, combined distance divided by combined ride time, and estimated daily battery use over the last seven days. Days without rides count toward the seven-day average.
+- **Appearance** · Choose System, Light or Dark in Scooter. The choice persists when you reopen the app.
+
+### Save your parking spot
+
+On Android, open **Overview → Find my scooter → Save parking** while standing beside the scooter. Allow location access, review the reported accuracy and confirm. This saves one phone position and timestamp. It cannot follow a moving scooter.
+
+Use **Open in Maps** to pass the saved coordinates to a compatible map app. **Replace pin** requests a new fix. **Forget pin** deletes the stored location after confirmation. **Find chargers** opens a search for electric scooter charging stations. Check compatibility and availability with the operator before travelling.
+
 
 ## Install and update
 
@@ -54,7 +78,7 @@ After riding, enter a new battery reading. Logging a ride does not change the ba
 
 Open **Charge** and drag the slider to 90%. With the sample settings and a starting level of 76%, the estimate is **45 minutes** and **₹4.14**. Change **Edit power & tariff** when using a different charger or electricity rate.
 
-A target at or below the current reading produces zero additional time and cost. The target is a planning preference. It does not trigger a notification or send a command to the scooter.
+A target at or below the current reading produces zero additional time and cost. After saving a battery reading, tap **Set charge timer in Clock**. Confirm the estimated time and check that the timer starts in your Android clock app. The supported duration is one minute to 24 hours. Changing the target later does not update a timer already sent to Clock. The reminder cannot stop charging.
 
 ### Track rides
 
@@ -86,9 +110,9 @@ The widget shows your last saved percentage and estimated total range. It refres
 
 ## Privacy and project history
 
-VoltTrail reworks the [Athr+](https://github.com/karmugilen/athr-plus) companion concept. The original project reports that its sign-in API stopped working. This edition works independently of that service. It has no account login, GPS tracking, live maps, remote charging or vehicle synchronization. VoltTrail is independent of Ather Energy.
+VoltTrail reworks the [Athr+](https://github.com/karmugilen/athr-plus) companion concept. The original project reports that its sign-in API stopped working. This edition works independently of that service. It has no account login, continuous GPS tracking, built-in live maps, remote charging or vehicle synchronization. VoltTrail is independent of Ather Energy.
 
-The [Android manifest](android/app/src/main/AndroidManifest.xml) requests no internet or location permission. The interface stores settings, readings and rides locally in WebView storage. The widget reads a separate local copy of the latest battery and range estimate. Anyone who can see your home screen can see those two values. Clearing app storage removes the records.
+The [Android manifest](android/app/src/main/AndroidManifest.xml) requests no internet permission. Location is optional and used only when you ask to save or replace a parking spot. The request ends after a fix, after 30 seconds or when the activity stops. A saved pin stays on the device until you replace it, forget it or clear storage. The alarm permission lets VoltTrail request a timer in Clock. External map apps may use the network and retain searches or coordinates under their own policies. The interface stores settings, readings and rides locally in WebView storage. The widget reads a separate local copy of the latest battery and range estimate. Anyone who can see your home screen can see those two values. Clearing app storage removes the records.
 
 ## Troubleshooting
 
@@ -98,6 +122,8 @@ The [Android manifest](android/app/src/main/AndroidManifest.xml) requests no int
 | The widget shows an old value | Enter a fresh reading in the Android app. Browser previews have separate storage. |
 | Range looks optimistic | Use the full-charge distance you actually achieve on your route and increase your reserve. |
 | The charger estimate is far too short | Check watts versus kilowatts and confirm the starting battery percentage. |
+| Parking times out | Check that phone location is enabled, grant precise access for GPS and try again outdoors. |
+| Clock or Maps does not open | Use the Android build with a compatible clock or map app installed. Browser previews cannot launch these integrations. |
 | The interface is blank | Update Android System WebView and relaunch. Avoid clearing storage unless you can lose your records. |
 | The download returns 404 | Sign in with repository access and check whether the workflow artifact has expired. |
 
