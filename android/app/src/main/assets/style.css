@@ -41,3 +41,28 @@ label{font-size:14px;font-weight:600}
 @media(max-width:660px){
 body{padding-inline:14px}header{padding:17px 2px}main,.grid{gap:12px}article{padding:17px}.hero{padding:20px;background-size:74% auto;background-position:right -24px bottom 5px}.hero:before{background:linear-gradient(90deg,#103936 19%,transparent 55%)}.big{font-size:53px}.stat{font-size:25px}.hero small{display:block;max-width:40%}.hero button{font-size:14px;padding:10px}.grid article{padding:15px}h2{font-size:17px}}
 @media(max-width:355px){.grid{grid-template-columns:1fr}.hero{background-size:65% auto}header b{font-size:20px}}
+.tools,.modes{margin-top:14px}
+.modes,.bars{display:flex;gap:7px}
+.modes div{flex:1;background:#eff4f2;border-radius:15px;padding:12px 8px;text-align:center}
+.modes b{display:block;margin-top:6px}
+.modes small,button[data-theme]{text-transform:capitalize}
+button[aria-pressed=true]{background:#116958;color:white}
+.bars{margin:16px 0 5px;height:98px;align-items:flex-end;background:repeating-linear-gradient(transparent 0 23px,#8e9f9622 23px 24px)}
+.bars div{background:#2aab91;flex:1;border-radius:5px 5px 0 0}
+.bars div:last-child{background:#9384dd}
+@media(prefers-color-scheme:dark){:root[data-theme=system]{color-scheme:dark}}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] {background:#0c1719;color:#ebfbf4;--soft:#acc6c0}
+:root[data-theme=dark] article,:root[data-theme=dark] dialog,:root[data-theme=dark] header button{background:#17282b;border-color:#2a4141}
+:root[data-theme=dark] button,:root[data-theme=dark] input,:root[data-theme=dark] select,:root[data-theme=dark] .modes div,:root[data-theme=dark] .track{background:#263e40}
+:root[data-theme=dark] .list{border-color:#294442}
+:root[data-theme=dark] .primary,:root[data-theme=dark] button[aria-pressed=true]{background:#bcf975;color:#123930}
+:root[data-theme=dark] .list button{color:#ffb9a9;background:#4a312e}
+@media(prefers-color-scheme:dark){
+:root[data-theme=system] {background:#0c1719;color:#ebfbf4;--soft:#acc6c0}
+:root[data-theme=system] article,:root[data-theme=system] dialog,:root[data-theme=system] header button{background:#17282b;border-color:#2a4141}
+:root[data-theme=system] button,:root[data-theme=system] input,:root[data-theme=system] select,:root[data-theme=system] .modes div,:root[data-theme=system] .track{background:#263e40}
+:root[data-theme=system] .list{border-color:#294442}
+:root[data-theme=system] .primary,:root[data-theme=system] button[aria-pressed=true]{background:#bcf975;color:#123930}
+:root[data-theme=system] .list button{color:#ffb9a9;background:#4a312e}
+}

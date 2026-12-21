@@ -3,6 +3,7 @@ const $ = selector => document.querySelector(selector)
 const screens = ['Overview','Charge','Rides','Scooter']
 const icons = ['M3 10L12 3L21 10V21H15V14H9V21H3Z','M14 2L4 14H11L10 22L20 9H13Z','M6 18H17A4 4 0 0 0 17 10H7A3 3 0 0 1 7 4H17 M14 1L18 4L14 7 M6 18A2 2 0 1 1 2 18A2 2 0 1 1 6 18','M3 6H21M3 12H21M3 18H21M8 4V8M15 10V14M10 16V20']
 const fields = {
+ eco:["Eco at full charge (km)",1,1000,1], ride:["Ride at full charge (km)",1,1000,1], sport:["Sport at full charge (km)",1,1000,1],
  battery:['Battery level (%)',0,100,1], full:['Range at full charge (km)',1,1000,1],
  reserve:['Battery reserve (%)',0,99,1], capacity:['Usable capacity (kWh)',0.1,100,0.1],
  power:['Charging power (kW)',0.01,50,0.01], rate:['Electricity price (₹/kWh)',0,1000,0.01],
@@ -50,6 +51,7 @@ function render(){
     `<h1>Ride log</h1><div class="grid">${stat('Total distance',total.toFixed(1)+' km')}${stat('Ride time',duration+' min')}</div><button class="primary" data-edit="ride">+ Log a ride</button><article><h2>Recent rides</h2>${s.rides.map((r,i)=>`<div class="row list"><div><b>${r.distance} km · ${r.duration} min</b><br><small>${stamp(r.time)} · ${(60*r.distance/r.duration).toFixed(1)} km/h</small></div><button data-delete="${i}">Delete</button></div>`).join('')||'<p>Log a ride to track distance, time and average speed.</p>'}</article>`,
     `<h1>My scooter</h1><article><h2>Range settings</h2><p>${s.full} km at full charge · ${s.reserve}% reserve</p><button data-edit="range">Edit range</button></article><article><h2>Charging</h2><p>${s.capacity} kWh battery · ${s.power} kW · ₹${s.rate}/kWh</p><button data-edit="charging">Edit charging</button></article><article><h2>Stored on this device</h2><p>All readings are manual. Set your scooter values before planning a ride. Real range varies with speed, weather and terrain.</p><button data-edit="battery">Update level</button></article>`
   ][tab]
+  extras()
   if(tab===0 || tab===1) $('main').insertAdjacentHTML('afterbegin','<p>'+info+'</p>')
   if(tab===0) $('#trip').oninput=event=>{
     const km=event.target.valueAsNumber
@@ -63,8 +65,8 @@ function render(){
   }
 }
 function edit(kind){
-  const keys={battery:['battery'],range:['full','reserve'],charging:['capacity','power','rate'],ride:['distance','duration']}[kind]
-  $('dialog h2').textContent={battery:'Update battery',range:'Range settings',charging:'Charging setup',ride:'Log a ride'}[kind]
+  const keys={modes:['eco','ride','sport'],battery:['battery'],range:['full','reserve'],charging:['capacity','power','rate'],ride:['distance','duration']}[kind]
+  $('dialog h2').textContent={modes:'Full-charge ranges',battery:'Update battery',range:'Range settings',charging:'Charging setup',ride:'Log a ride'}[kind]
   $('section').innerHTML=keys.map(k=>{
     const [name,min,max,step]=fields[k]
     return `<label>${name}<input name="${k}" required type="number" inputmode="decimal" min="${min}" max="${max}" step="${step}" value="${s[k]??''}"></label>`

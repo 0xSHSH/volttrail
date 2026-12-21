@@ -13,3 +13,8 @@ for(let battery=0;battery<=100;battery++){
   const result=estimate({...settings,battery})
   assert.ok(result.usable<=result.range && result.usable>=0)
 }
+const {sessions, weekly}=estimate
+const history=[65,60,50,65,30].map(battery=>({battery}))
+assert.deepEqual(sessions(history).map(r=>[r.start.battery,r.end.battery]),[[50,65],[30,65]])
+assert.equal(sessions([]).length,0)
+assert.deepEqual(weekly([{time:1,distance:21,duration:42},{time:0,distance:5,duration:2}],604800000),{count:1,km:21,average:30})

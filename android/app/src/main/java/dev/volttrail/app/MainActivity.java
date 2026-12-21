@@ -7,6 +7,7 @@ import java.io.IOException;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private Phone phone;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -41,6 +42,8 @@ public class MainActivity extends Activity {
                 Meter.refresh(MainActivity.this);
             }
         }, "Meter");
+        phone = new Phone(this, web);
+        web.addJavascriptInterface(phone, "Phone");
         setContentView(web);
         web.loadUrl("https://volttrail.invalid/index.html");
     }
